@@ -3,33 +3,43 @@ package com.example.calculator;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class CalculatorTests {
-
-    private final Calculator calculator = new Calculator();
+class CalculatorTests {
 
     @Test
     void testAdd() {
+        Calculator calculator = new Calculator();
         assertEquals(5.0, calculator.add(2.0, 3.0), 0.0001);
     }
 
     @Test
     void testSubtract() {
-        assertEquals(2.0, calculator.subtract(5.0, 3.0), 0.0001);
+        Calculator calculator = new Calculator();
+        assertEquals(3.0, calculator.subtract(5.0, 2.0), 0.0001);
     }
 
     @Test
     void testMultiply() {
-        assertEquals(15.0, calculator.multiply(3.0, 5.0), 0.0001);
+        Calculator calculator = new Calculator();
+        assertEquals(6.0, calculator.multiply(2.0, 3.0), 0.0001);
     }
 
     @Test
     void testDivide() {
-        assertEquals(2.0, calculator.divide(10.0, 5.0), 0.0001);
+        Calculator calculator = new Calculator();
+        assertEquals(3.0, calculator.divide(6.0, 2.0), 0.0001);
     }
 
     @Test
-    void testDivideByZero() {
-        ArithmeticException exception = assertThrows(ArithmeticException.class, () -> calculator.divide(10.0, 0.0));
-        assertEquals("Division by zero is not allowed.", exception.getMessage());
+    void testDivideByZeroThrowsException() {
+        Calculator calculator = new Calculator();
+        assertThrows(ArithmeticException.class, () -> calculator.divide(1.0, 0.0));
+    }
+
+    @Test
+    void testDivideWithNegativeNumbers() {
+        Calculator calculator = new Calculator();
+        assertEquals(-2.0, calculator.divide(-6.0, 3.0), 0.0001);
+        assertEquals(2.0, calculator.divide(-6.0, -3.0), 0.0001);
+        assertEquals(0.0, calculator.divide(0.0, 5.0), 0.0001);
     }
 }

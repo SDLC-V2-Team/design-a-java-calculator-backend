@@ -1,49 +1,38 @@
 package com.example.calculator;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import java.io.ByteArrayOutputStream;
-import java.io.PrintStream;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class MainTests {
-    private final PrintStream standardOut = System.out;
-    private ByteArrayOutputStream outputStreamCaptor;
+    private final Main.Calculator calc = new Main.Calculator();
 
-    @BeforeEach
-    void setUp() {
-        outputStreamCaptor = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(outputStreamCaptor));
-    }
-
-    @AfterEach
-    void tearDown() {
-        System.setOut(standardOut);
+    @Test
+    void addPositiveNumbers() {
+        assertEquals(15, calc.add(10, 5));
     }
 
     @Test
-    void testMainOutputContainsAllExpectedResults() {
-        Main.main(new String[0]);
-
-        String output = outputStreamCaptor.toString();
-
-        assertTrue(output.contains("Calculator Demo"));
-        assertTrue(output.contains("10 + 5 = 15"));
-        assertTrue(output.contains("10 - 5 = 5"));
-        assertTrue(output.contains("10 * 5 = 50"));
-        assertTrue(output.contains("10 / 5 = 2"));
-        assertTrue(output.contains("Division by zero error: / by zero"));
+    void subtractPositiveNumbers() {
+        assertEquals(5, calc.subtract(10, 5));
     }
 
     @Test
-    void testMainDoesNotThrowException() {
-        assertDoesNotThrow(() -> Main.main(new String[0]));
+    void multiplyPositiveNumbers() {
+        assertEquals(50, calc.multiply(10, 5));
     }
 
     @Test
-    void testMainWithNullArgs() {
-        assertDoesNotThrow(() -> Main.main(null));
+    void multiplyWithZero() {
+        assertEquals(0, calc.multiply(10, 0));
+    }
+
+    @Test
+    void divideIntegerRounding() {
+        assertEquals(2, calc.divide(10, 4)); // integer division truncates
+    }
+
+    @Test
+    void divideByZeroThrowsException() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(10, 0));
     }
 }
